@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUDO // BAUHAUS EDITION</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-noise"></div>
+
+    <!-- HOME / MENU SCREEN -->
+    <div id="home-screen" class="home-screen">
+        <div class="home-content">
+            <h1 class="mega-title">LUDO<br><span class="accent-text">BAUHAUS</span></h1>
+            
+            <div class="menu-stage" id="main-menu">
+                <button class="brutal-btn" onclick="showPlayerMenu('ai')">VS AI</button>
+                <button class="brutal-btn" onclick="showPlayerMenu('friends')">VS FRIENDS</button>
+            </div>
+
+            <div class="menu-stage hidden" id="player-menu">
+                <h2 class="sub-title" id="player-menu-title">SELECT PLAYERS</h2>
+                <button class="brutal-btn" onclick="selectPlayers(2)">2 PLAYERS</button>
+                <button class="brutal-btn" onclick="selectPlayers(3)">3 PLAYERS</button>
+                <button class="brutal-btn" onclick="selectPlayers(4)">4 PLAYERS</button>
+                <button class="brutal-btn outline-btn" onclick="showMainMenu()">BACK</button>
+            </div>
+
+            <div class="menu-stage hidden" id="dice-menu">
+                <h2 class="sub-title">SELECT MECHANIC</h2>
+                <button class="brutal-btn" onclick="selectDiceMode('classic')">CLASSIC DICE</button>
+                <button class="brutal-btn" onclick="selectDiceMode('power')">POWER METER</button>
+                <button class="brutal-btn" onclick="selectDiceMode('deck')">BAUHAUS DECK</button>
+                <button class="brutal-btn" onclick="selectDiceMode('mash')">PANIC MASH</button>
+                <button class="brutal-btn" onclick="selectDiceMode('roulette')">ROULETTE</button>
+            </div>
+
+            <div class="menu-stage hidden" id="ai-menu">
+                <h2 class="sub-title">SELECT AI DIFFICULTY</h2>
+                <button class="brutal-btn difficulty easy" onclick="startGame('easy')">EASY</button>
+                <button class="brutal-btn difficulty normal" onclick="startGame('normal')">NORMAL</button>
+                <button class="brutal-btn difficulty brutal" onclick="startGame('brutal')">BRUTAL</button>
+                <button class="brutal-btn outline-btn" onclick="showPlayerMenu('ai')">BACK</button>
+            </div>
+        </div>
+    </div>
+
+    <main id="game-screen" class="container hidden">
+        <header class="header">
+            <h1>LUDO <span class="accent-text">BAUHAUS</span></h1>
+            <div class="status-panel">
+                <div class="turn-indicator">
+                    <span class="label">CURRENT TURN</span>
+                    <div class="active-player-color" id="turn-display" style="background-color: var(--color-red);"></div>
+                </div>
+                <div class="dice-display" id="dice-display">-</div>
+            </div>
+        </header>
+
+        <div class="board-wrapper">
+            <div class="ludo-board">
+                <!-- Top Left: Red Base -->
+                <div class="base red-base">
+                    <div class="base-inner">
+                        <div class="token red-token" data-id="r1"></div>
+                        <div class="token red-token" data-id="r2"></div>
+                        <div class="token red-token" data-id="r3"></div>
+                        <div class="token red-token" data-id="r4"></div>
+                    </div>
+                </div>
+                
+                <!-- Top Right: Green Base -->
+                <div class="base green-base">
+                     <div class="base-inner">
+                        <div class="token green-token" data-id="g1"></div>
+                        <div class="token green-token" data-id="g2"></div>
+                        <div class="token green-token" data-id="g3"></div>
+                        <div class="token green-token" data-id="g4"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Left: Blue Base -->
+                <div class="base blue-base">
+                     <div class="base-inner">
+                        <div class="token blue-token" data-id="b1"></div>
+                        <div class="token blue-token" data-id="b2"></div>
+                        <div class="token blue-token" data-id="b3"></div>
+                        <div class="token blue-token" data-id="b4"></div>
+                    </div>
+                </div>
+
+                <!-- Bottom Right: Yellow Base -->
+                <div class="base yellow-base">
+                     <div class="base-inner">
+                        <div class="token yellow-token" data-id="y1"></div>
+                        <div class="token yellow-token" data-id="y2"></div>
+                        <div class="token yellow-token" data-id="y3"></div>
+                        <div class="token yellow-token" data-id="y4"></div>
+                    </div>
+                </div>
+
+                <!-- Center Home -->
+                <div class="home-center">
+                    <div class="home-triangle red-triangle"></div>
+                    <div class="home-triangle green-triangle"></div>
+                    <div class="home-triangle blue-triangle"></div>
+                    <div class="home-triangle yellow-triangle"></div>
+                </div>
+
+                <!-- Paths will be generated via JS for perfection -->
+                <div id="path-container" class="path-container"></div>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
